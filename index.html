@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hauge.tech | Sovereign Engineer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="terminal"> <div class="scanline"></div> <header>
+        <div class="logo">
+            <span class="prompt">root@hauge.tech:~#</span> <span class="cursor">_</span>
+        </div>
+        <button id="theme-switch" onclick="toggleTheme()">
+            [ INIT_GUI_MODE ]
+        </button>
+    </header>
+
+    <main>
+        <section id="hero">
+            <h1 id="hero-title">./hello_world.sh</h1>
+            <p class="bio">
+                Jeg bygger autonome systemer, drifter egen infrastruktur og utforsker grensesnittet mellom 
+                <span class="highlight">hardware</span> og <span class="highlight">software</span>.
+            </p>
+            
+            <div class="status-panel">
+                <div class="status-row"><span>SYSTEM:</span> <span class="green">ONLINE</span></div>
+                <div class="status-row"><span>CURRENT PROJECT:</span> <span class="orange">Project 36 (Quantum)</span></div>
+                <div class="status-row"><span>LOCATION:</span> <span>Norway</span></div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>> list_projects --all</h2>
+            
+            <div class="grid">
+                <div class="card public">
+                    <div class="card-header">
+                        <span class="pid">01</span>
+                        <h3>Sovereign Homelab</h3>
+                    </div>
+                    <p>Infrastruktur bygget på Linux og Podman. Ingen sky, full kontroll.</p>
+                    <div class="tags">
+                        <span>Linux</span><span>Docker</span><span>Network</span>
+                    </div>
+                    <a href="#" class="btn">git clone</a>
+                </div>
+
+                <div class="card private">
+                    <div class="card-header">
+                        <span class="pid">35</span>
+                        <h3>SkyNet Zero <span class="lock">🔒</span></h3>
+                    </div>
+                    <p>Autonom drone med Raspberry Pi companion computer og 5G.</p>
+                    <div class="tags">
+                        <span>ArduPilot</span><span>Python</span><span>UAV</span>
+                    </div>
+                    <a href="mailto:din@epost.no?subject=Request Access: SkyNet Zero" class="btn request">sudo request_access</a>
+                </div>
+                 
+                 <div class="card public">
+                    <div class="card-header">
+                        <span class="pid">40</span>
+                        <h3>Server Command Center</h3>
+                    </div>
+                    <p>TUI-basert dashboard for serverovervåking i Golang.</p>
+                    <div class="tags">
+                        <span>Go</span><span>TUI</span><span>Sysadmin</span>
+                    </div>
+                    <a href="#" class="btn">git clone</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Copyright © 2024 hauge.tech</p>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('theme-switch');
+            const title = document.getElementById('hero-title');
+            
+            if (body.classList.contains('terminal')) {
+                // Bytt til Architect (Light)
+                body.classList.remove('terminal');
+                body.classList.add('architect');
+                btn.innerText = "> SWITCH_TO_TERMINAL";
+                title.innerText = "Sovereign Engineer.";
+            } else {
+                // Bytt til Terminal (Dark)
+                body.classList.remove('architect');
+                body.classList.add('terminal');
+                btn.innerText = "[ INIT_GUI_MODE ]";
+                title.innerText = "./hello_world.sh";
+            }
+        }
+    </script>
+</body>
+</html>
